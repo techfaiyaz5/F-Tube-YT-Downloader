@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F Tube - Free YouTube Downloader | Audio & Video</title>
+    <meta name="description" content="F Tube is a free YouTube downloader. Download videos in 360p, 480p, 720p, 1080p, 1440p or audio in 128, 192, 256, 320 kbps. Fast and free.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-blue"></div>
+        <div class="orb orb-pink"></div>
+        <div class="orb orb-purple"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-mark">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="10" fill="url(#grad1)"/>
+                    <path d="M14 11L26 18L14 25V11Z" fill="white"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="36" y2="36">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="100%" stop-color="#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>F <span>Tube</span></h1>
+            </div>
+            <p class="subtitle">Free YouTube Video & Audio Downloader</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="glass-card search-section">
+            <form id="fetch-form">
+                <div class="input-row">
+                    <div class="input-wrap">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        <input type="url" id="url-input" placeholder="Paste YouTube URL here..." required autocomplete="off">
+                    </div>
+                    <button type="submit" id="fetch-btn" class="btn-fetch">
+                        <span id="fetch-text">Analyze</span>
+                        <div id="fetch-spinner" class="spinner hidden"></div>
+                    </button>
+                </div>
+            </form>
+            <div id="error-msg" class="error-msg hidden"></div>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="hidden">
+
+            <!-- Video Meta -->
+            <div class="glass-card video-meta-card">
+                <div class="thumb-wrap">
+                    <img id="v-thumbnail" src="" alt="Thumbnail">
+                    <div id="v-duration-badge" class="duration-badge"></div>
+                </div>
+                <div class="meta-info">
+                    <p class="meta-channel" id="v-channel"></p>
+                    <h2 id="v-title"></h2>
+                    <div class="meta-badges">
+                        <span class="badge badge-blue" id="v-views"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Panels -->
+            <div class="download-panels">
+
+                <!-- Audio Panel -->
+                <div class="glass-card panel audio-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon audio-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18V5l12-2v13"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <circle cx="18" cy="16" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Audio Download</h3>
+                            <p>MP3 / M4A Format</p>
+                        </div>
+                    </div>
+                    <div class="quality-grid" id="audio-grid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Video Panel -->
+                <div class="glass-card panel video-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon video-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                                <line x1="7" y1="2" x2="7" y2="22"/>
+                                <line x1="17" y1="2" x2="17" y2="22"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <line x1="2" y1="7" x2="7" y2="7"/>
+                                <line x1="2" y1="17" x2="7" y2="17"/>
+                                <line x1="17" y1="17" x2="22" y2="17"/>
+                                <line x1="17" y1="7" x2="22" y2="7"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Video Download</h3>
+                            <p>MP4 Format</p>
+                        </div>
+                    </div>
+                    <div class="quality-grid" id="video-grid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Features Row -->
+        <div class="features-row" id="features-section">
+            <div class="feature-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                100% Free
+            </div>
+            <div class="feature-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                No Sign-up
+            </div>
+            <div class="feature-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                All Qualities
+            </div>
+            <div class="feature-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Fast & Safe
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 F Tube · Free YouTube Downloader</p>
+        </footer>
+    </div>
+
+    <!-- Download Processing Overlay -->
+    <div id="dl-overlay" class="dl-overlay hidden">
+        <div class="glass-card dl-modal">
+            <div class="dl-spinner-wrap">
+                <div class="dl-ring"></div>
+                <svg class="dl-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </div>
+            <h3>Preparing Download...</h3>
+            <p>Fetching & processing your file. This may take a moment.</p>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
