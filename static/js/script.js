@@ -1,19 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const fetchForm     = document.getElementById('fetch-form');
-    const urlInput      = document.getElementById('url-input');
-    const fetchBtn      = document.getElementById('fetch-btn');
-    const fetchText     = document.getElementById('fetch-text');
-    const fetchSpinner  = document.getElementById('fetch-spinner');
-    const errorMsg      = document.getElementById('error-msg');
-    const results       = document.getElementById('results');
-    const dlOverlay     = document.getElementById('dl-overlay');
+    const fetchForm = document.getElementById('fetch-form');
+    const urlInput = document.getElementById('url-input');
+    const fetchBtn = document.getElementById('fetch-btn');
+    const fetchText = document.getElementById('fetch-text');
+    const fetchSpinner = document.getElementById('fetch-spinner');
+    const errorMsg = document.getElementById('error-msg');
+    const results = document.getElementById('results');
+    const dlOverlay = document.getElementById('dl-overlay');
 
     // Video meta elements
-    const vThumb    = document.getElementById('v-thumbnail');
-    const vTitle    = document.getElementById('v-title');
-    const vChannel  = document.getElementById('v-channel');
+    const vThumb = document.getElementById('v-thumbnail');
+    const vTitle = document.getElementById('v-title');
+    const vChannel = document.getElementById('v-channel');
     const vDuration = document.getElementById('v-duration-badge');
-    const vViews    = document.getElementById('v-views');
+    const vViews = document.getElementById('v-views');
     const audioGrid = document.getElementById('audio-grid');
     const videoGrid = document.getElementById('video-grid');
 
@@ -108,14 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>`;
 
-        const sizeHtml = preset.size
-            ? `<span class="q-size">~${preset.size}</span>`
-            : '';
-
         btn.innerHTML = `
             <span class="q-label">${preset.label}</span>
             <span class="q-desc">${preset.description}</span>
-            ${sizeHtml}
             ${dlIconSvg}
         `;
 

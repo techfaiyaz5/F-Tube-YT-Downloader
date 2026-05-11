@@ -262,11 +262,8 @@ def download():
         'no_warnings': False,
         'merge_output_format': 'mp4',
         'noplaylist': True,
+        # No progress_hooks — they capture intermediate files that get deleted after merge
     }
-    # Tell yt-dlp exactly where FFmpeg is (bypasses PATH issues)
-    if FFMPEG_BIN:
-        ydl_opts['ffmpeg_location'] = FFMPEG_BIN
-
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
