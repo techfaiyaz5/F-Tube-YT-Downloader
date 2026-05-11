@@ -108,9 +108,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>`;
 
+        const sizeHtml = preset.size
+            ? `<span class="q-size">~${preset.size}</span>`
+            : '';
+
         btn.innerHTML = `
             <span class="q-label">${preset.label}</span>
             <span class="q-desc">${preset.description}</span>
+            ${sizeHtml}
             ${dlIconSvg}
         `;
 
@@ -136,16 +141,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!res.ok) throw new Error(data.error || 'Download failed.');
 
-            // Trigger browser file download
-            const a = document.createElement('a');
-            a.href = data.download_url;
-            a.download = '';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            if (data.success && data.download_url) {
+                // Use anchor with download attribute for proper filename
+                const a = document.createElement('a');
+                a.href = data.download_url;
+                a.setAttribute('download', data.friendly_name || '');
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                // Remove after short delay
+                setTimeout(() => document.body.removeChild(a), 2000);
+            } else {
+                throw new Error('Server did not return a valid download link.');
+            }
 
         } catch (err) {
-            showError(err.message);
+            // Show error below search box
+            errorMsg.textContent = '\u26A0\uFE0F ' + err.message;
+            errorMsg.classList.remove('hidden');
+            // Also scroll to top so user sees it
+            errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } finally {
             btn.classList.remove('loading');
             dlOverlay.classList.add('hidden');

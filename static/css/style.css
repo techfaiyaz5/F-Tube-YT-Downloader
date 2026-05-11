@@ -337,6 +337,13 @@ body {
     color: var(--muted);
     font-weight: 500;
 }
+.q-size {
+    font-size: 0.68rem;
+    color: var(--muted);
+    opacity: 0.7;
+    font-weight: 400;
+    margin-top: -2px;
+}
 
 .q-dl-icon {
     position: absolute;
